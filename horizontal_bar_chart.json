@@ -1,0 +1,103 @@
+{
+  "data": {
+    "name": "dataset"  // REPLACE: Your dataset name
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "opacity": 0,
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "X_FIELD_VALUE"  // REPLACE: Your quantitative field (horizontal axis)
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "tooltip": true,
+        "cornerRadiusEnd": 12,
+        "color": {
+          "x1": 1,
+          "y1": 0,
+          "x2": 1,
+          "y2": 1,
+          "gradient": "linear",
+          "stops": [
+            {"offset": 0.0, "color": "#a9751bc3"},
+            {"offset": 1.0, "color": "#6c3a09"}
+          ]
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "X_FIELD-highlight"  // REPLACE: Highlighted quantitative field
+        },
+        "opacity": {
+          "condition": {
+            "test": {
+              "field": "__selected__",
+              "equal": "off"
+            },
+            "value": 0
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": 10,
+        "baseline": "middle",
+        "color": "gray"
+      },
+      "encoding": {
+        "x": {
+          "field": "X_FIELD_VALUE",  // REPLACE: Same quantitative field for label
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Y_FIELD_VALUE",  // REPLACE: Your category field (vertical axis)
+          "type": "nominal"
+        },
+        "text": {
+          "field": "X_FIELD_VALUE",  // REPLACE: Same quantitative field for label
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "view": {
+    "stroke": null
+  },
+  "encoding": {
+    "x": {
+      "type": "quantitative",
+      "axis": {
+        "title": null,
+        "grid": false,
+        "ticks": false,
+        "domain": false
+      }
+    },
+    "y": {
+      "field": "Y_FIELD_VALUE",  // REPLACE: Your category field
+      "title": null,
+      "type": "nominal",
+      "axis": {
+        "grid": false,
+        "ticks": false,
+        "domain": false,
+        "labelAngle": 0
+      },
+      "scale": {
+        "paddingInner": 0.3,
+        "paddingOuter": 0.2
+      }
+    }
+  }
+}

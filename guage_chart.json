@@ -1,0 +1,97 @@
+{
+  "data": { "name": "dataset" },  // REPLACE: Your dataset name
+  "width": 220,  // REPLACE: Chart width
+  "height": 180,  // REPLACE: Chart height
+  "autosize": { "type": "fit", "contains": "padding" },
+  "view": { "stroke": null },
+  "transform": [
+    {
+      "aggregate": [
+        { "op": "max", "field": "VALUE_FIELD", "as": "value" },  // REPLACE: Your score/value field
+        { "op": "max", "field": "TARGET_FIELD", "as": "target" }  // REPLACE: Your target field
+      ]
+    },
+    { "calculate": "datum.value / MAX_VALUE", "as": "percent" },  // REPLACE: MAX_VALUE (e.g., 100)
+    { "calculate": "datum.target / MAX_VALUE", "as": "targetPercent" },
+    { "calculate": "-PI/2", "as": "startAngle" },
+    { "calculate": "-PI/2 + datum.percent * PI", "as": "endAngle" },
+    { "calculate": "-PI/2 + datum.targetPercent * PI", "as": "targetAngle" },
+    {
+      "calculate": "format(datum.value, '.0f') + '%'",
+      "as": "valueLabel"
+    }
+  ],
+  "layer": [
+    // Background arc (gray)
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 60,
+        "outerRadius": 80,
+        "startAngle": -1.5707963267948966,
+        "endAngle": 1.5707963267948966,
+        "color": "#E5E5E5",
+        "cornerRadius": 18
+      }
+    },
+    // Gauge arc (colorful with success/failure condition)
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 60,
+        "outerRadius": 80,
+        "cornerRadius": 18
+      },
+      "encoding": {
+        "theta": { "value": -1.5707963267948966 },
+        "theta2": { "field": "endAngle", "type": "quantitative" },
+        "color": {
+          "condition": {
+            "test": "datum.value >= datum.target",
+            "value": {
+              "gradient": "linear",
+              "stops": [
+                { "offset": 0, "color": "#2FA084" },  // Success: green gradient start
+                { "offset": 1, "color": "#0e5a4b" }   // Success: green gradient end
+              ]
+            }
+          },
+          "value": {
+            "gradient": "linear",
+            "stops": [
+              { "offset": 0, "color": "#FF6B6B" },  // Failure: red gradient start
+              { "offset": 1, "color": "#C62828" }   // Failure: red gradient end
+            ]
+          }
+        }
+      }
+    },
+    // Value text (large)
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 30,
+        "align": "center",
+        "baseline": "middle",
+        "dy": -1
+      },
+      "encoding": {
+        "text": { "field": "valueLabel", "type": "nominal" }
+      }
+    },
+    // Label text (small, below value)
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fill": "grey",
+        "align": "center",
+        "baseline": "middle",
+        "dy": -30
+      },
+      "encoding": {
+        "text": { "value": "LABEL_TEXT" }  // REPLACE: e.g., "Score", "Compliance", "Rating"
+      }
+    }
+  ]
+}

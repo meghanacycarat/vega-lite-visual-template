@@ -1,0 +1,103 @@
+{
+  "data": {
+    "name": "dataset"  // REPLACE: Your dataset name
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "opacity": 0,
+        "tooltip": true
+      },
+      "encoding": {
+        "y": {
+          "field": "Y_FIELD_VALUE"  // REPLACE: Your Y-axis field (e.g., "Sum of DataBreachIncidents")
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "tooltip": true,
+        "cornerRadiusEnd": 12,
+        "color": {
+          "x1": 1,
+          "y1": 0,
+          "x2": 1,
+          "y2": 1,
+          "gradient": "linear",
+          "stops": [
+            {"offset": 0.0, "color": "#a9751bc3"},
+            {"offset": 1.0, "color": "#6c3a09"}
+          ]
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "Y_FIELD-highlight" // REPLACE: Highlighted Y field (e.g., "Sum of DataBreachIncidents__highlight")
+        },
+        "opacity": {
+          "condition": {
+            "test": {
+              "field": "__selected__",
+              "equal": "off"
+            },
+            "value": 0
+          },
+          "value": 1
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": -10,
+        "baseline": "bottom",
+        "color": "gray"
+      },
+      "encoding": {
+        "y": {
+          "field": "Y_FIELD_VALUE",  // REPLACE: Same Y field
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "X_FIELD_VALUE",  // REPLACE: Your category field (e.g., "Month Name")
+          "type": "nominal"
+        },
+        "text": {
+          "field": "Y_FIELD_VALUE",  // REPLACE: Same Y field for label
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "view": {
+    "stroke": null
+  },
+  "encoding": {
+    "x": {
+      "field": "X_FIELD_VALUE",  // REPLACE: Your X category field
+      "title": null,
+      "type": "nominal",
+      "axis": {
+        "grid": false,
+        "ticks": false,
+        "domain": false,
+        "labelAngle": 0
+      },
+      "scale": {
+        "paddingInner": 0.3,
+        "paddingOuter": 0.2
+      }
+    },
+    "y": {
+      "type": "quantitative",
+      "axis": {
+        "title": null,
+        "grid": false,
+        "ticks": false,
+        "domain": false
+      }
+    }
+  }
+}
